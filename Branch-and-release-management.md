@@ -88,10 +88,14 @@ git reset --hard release-2023.1.2
 git checkout main
 git pull
 
-# This is optional. It will remove the local release branch which tracks a now-deleted remote branch.
+# This is optional. It will remove the branch (origin/some-new-feature) which tracks a now-deleted remote branch.
 git remote prune origin
 ```
-11. Create a new major/minor release branch if this was a major/minor release, or a new patch release branch if this was a patch release.
+11. In your local environment, delete the local release branch.
+```shell
+git branch --delete some-new-feature
+```
+12. Create a new major/minor release branch if this was a major/minor release, or a new patch release branch if this was a patch release.
 ```shell
 git checkout -b release-2023.1.3
 git push origin release-2023.1.3
