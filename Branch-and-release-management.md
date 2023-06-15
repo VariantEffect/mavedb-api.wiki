@@ -68,6 +68,7 @@ git push
 git checkout main
 git pull
 git reset --hard release-2023.1.2
+git push
 ```
 6. On GitHub, create a new release.
   - Name the release `vYEAR.MINOR.MICRO`, e.g. `v2023.1.2`.
