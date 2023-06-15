@@ -83,6 +83,11 @@ git push
 ```
 7. Release the application to production.
 8. If this was a patch release, rebase the next major/minor release branch onto `main`. In complex cases, you may instead merge `main` into the next major/minor release branch.
+```shell
+# In our example, we have just released v2023.1.2 into main.
+git rebase main release-2023.2.0
+git push -f origin release-2023.2.0
+```
 9. On GitHub, delete the release branch you have just released. You can do this on GitHub's "branches" screen, where the branch should appear as merged and ready to delete.
 10. In your local environment, switch to the `main` branch and optionally delete obsolete branches:
 ```shell
