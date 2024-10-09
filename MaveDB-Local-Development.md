@@ -21,7 +21,7 @@ docker-compose -f docker-compose-dev.yml up --build -d
 
 The project will reload code changes within the application's development environment automatically, so there is no need to reload the application when making changes to it. Note that the same does not apply to the worker or mapping environments-- these will need to be rebuild if any changes are made to them.
 
-To create the MaveDB environment, simply run `poetry install` within the project's root directory. This will install the project dependencies and provide a way for you to run scripts or tools related to the project. You should note that when running commands or scripts in the development environment, our default log configuration attempts to spawn a `watchtower` process that will cause these commands to fail unless run with a specific environment variable. Watchtower is a logging package that allows us to easily send application logs to AWS CloudWatch. To ensure local commands do not attempt to spawn this process, make sure the environment variable `LOG_CONFIG` is set to one of `test` or `dev`.
+To create the MaveDB environment, simply run `poetry install --extras server --with dev` within the project's root directory. This will install the project's dev and server dependencies and provide a way for you to run scripts or tools related to the project. You should note that when running commands or scripts in the development environment, our default log configuration attempts to spawn a `watchtower` process that will cause these commands to fail unless run with a specific environment variable. Watchtower is a logging package that allows us to easily send application logs to AWS CloudWatch. To ensure local commands do not attempt to spawn this process, make sure the environment variable `LOG_CONFIG` is set to one of `test` or `dev`.
 
 ## Database Migrations
 
@@ -51,5 +51,5 @@ LOG_CONFIG=dev poetry run mypy src/
 
 Pytest:
 ```
-LOG_CONFIG=dev poetry run pytest tests/
+LOG_CONFIG=dev poetry run pytest tests/ --cov=src
 ```
