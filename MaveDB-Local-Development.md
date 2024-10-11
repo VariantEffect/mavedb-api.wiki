@@ -40,6 +40,27 @@ And to downgrade the development database schema by a particular number of revis
 LOG_CONFIG=dev DB_PORT=5434 DB_DATABASE_NAME=mavedb DB_USERNAME=postgres DB_PASSWORD=postgres poetry run alembic downgrade -<# of revisions>
 ```
 
+## Linting and Formatting
+This project uses Ruff for linting and formatting. If you use VSCode, consider the Ruff extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff). 
+
+To lint code prior to committing, run
+```
+poetry run ruff check
+```
+
+Certain issues might be fixed automatically via
+```
+poetry run ruff check --fix
+```
+
+To format code, run 
+```
+poetry run ruff format
+```
+Note that this command is equivalent to running formatting on the entire current directory and any subdirectories. For more granular formatting, pass the format command the path explicitly.
+
+For additional features and details, you can access the [Ruff documentation](https://docs.astral.sh/ruff/)
+
 ## Testing
 
 MaveDB uses MyPy to validate type hints within the project and Pytest to run our unit test suite. You can run these checks locally with the following commands:
