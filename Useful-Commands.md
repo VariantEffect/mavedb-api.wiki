@@ -39,7 +39,6 @@ DB_PORT=5434 DB_DATABASE_NAME=mavedb DB_USERNAME=<username> DB_PASSWORD=<passwor
 
 Download Redis to box
 ```
-sudo amazon-linux-extras install epel -y
 sudo yum install gcc jemalloc-devel openssl-devel tcl tcl-devel -y
 wget https://download.redis.io/releases/redis-7.2.5.tar.gz
 tar xvzf redis-7.2.5.tar.gz
