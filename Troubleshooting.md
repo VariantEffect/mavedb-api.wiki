@@ -2,7 +2,7 @@
 
 #### Many score set mapping states are stuck in `processing` or `queued`
 
-On occasions of high volume, the worker job controlling can sputter and fail to complete mapping routines. This causes additional jobs to build up in the queue, stalling the whole process. Unfortunately once this occurs, it becomes a rather manual process to sort out. To fix this, we need to clear the queue of mapping jobs, find all mapping jobs that should be retried, and then retry them (ideally, one at a time).
+On occasions of high volume, the worker job controlling mapping can sputter and fail to complete mapping routines. This causes additional jobs to build up in the queue, stalling the whole process. Unfortunately once this occurs, it becomes a rather manual process to sort out. To fix this, we need to clear the queue of mapping jobs, find all mapping jobs that should be retried, and then retry them (ideally, one at a time).
 
 1. Log onto the staging worker and then connect to our redis instance
 ```
@@ -18,6 +18,7 @@ set vrs_mapping_current_job_id ""
 ```
 
 3. Wait for the worker processes to clear
+
 It's likely that many worker processes are running because no mapping jobs ever successfully completed. You can check whether worker processes are still running with `get arq:queue:health-check`. If any jobs are queued or ongoing, you should wait until they complete. This can take a long time if there are many jobs to await.
 
 Once no jobs are queued, it is safe to continue to the next step.
