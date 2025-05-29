@@ -13,7 +13,7 @@ src/redis-cli -h master.mavedb2-prod-redis.ssidtu.usw2.cache.amazonaws.com --tls
 
 2. Clear the mapping queue and current mapping job
 ```
-lrange vrs_mapping_queue 0 -1
+ltrim vrs_mapping_queue -1 0
 set vrs_mapping_current_job_id ""
 ```
 
