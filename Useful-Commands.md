@@ -48,12 +48,12 @@ make BUILD_TLS=yes
 
 Connect to stage
 ```
-src/redis-cli -h master.mavedb2-staging-redis.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
+src/redis-cli -h master.mavedb2-staging-arq-cache.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
 ```
 
 Connect to prod
 ```
-src/redis-cli -h master.mavedb2-prod-redis.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
+src/redis-cli -h master.mavedb2-prod-arq-cache.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
 ```
 
 # ARQ
@@ -66,7 +66,7 @@ Log into the box with some variation of:
 Insert the IDs into the queue:  
 ```
 cd redis-7.2.5/
-src/redis-cli -h master.mavedb2-prod-redis.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
+src/redis-cli -h master.mavedb2-prod-arq-cache.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
 lpush vrs_mapping_queue <score set id>
 exit
 ```
