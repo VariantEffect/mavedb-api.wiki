@@ -87,4 +87,7 @@ asyncio.run(add_to_worker(<user>))
 exit()
 ```
 
+### Other useful redis-cli commands
 
+View items in queue:
+`LRANGE vrs_mapping_queue 0 -1`
