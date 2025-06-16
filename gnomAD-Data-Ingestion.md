@@ -25,7 +25,7 @@ AWS_PROFILE=mavedb python3
 >>> subset_table = browser_table.select(browser_table.caid, browser_table.joint)
 ```
 
-At this point, we can output the table with reduced size in another file format (perhaps Parquet). We can also continue our query flow.
+At this point, we can output the table with reduced size in another file format (perhaps Parquet). To avoid unnecessary data storage charges, we should consider removing old versions.
 
 ```
 >>> spark_table = subset_table.to_spark()
