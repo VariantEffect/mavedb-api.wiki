@@ -48,12 +48,12 @@ make BUILD_TLS=yes
 
 Connect to stage
 ```
-src/redis-cli -h master.mavedb2-staging-arq-cache.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
+src/redis-cli -h master.mavedb2-staging-arq.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
 ```
 
 Connect to prod
 ```
-src/redis-cli -h master.mavedb2-prod-arq-cache.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
+src/redis-cli -h master.mavedb2-prod-arq.ssidtu.usw2.cache.amazonaws.com --tls -p 6379
 ```
 
 # ARQ
